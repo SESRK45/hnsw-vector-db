@@ -103,7 +103,7 @@ int main() {
     }
     out.close();
 
-    std::cout << "[Benchmark] Testing Bypass Bridge Graph Healing (Deletion)..." << std::endl;
+    std::cout << "[Benchmark] Testing Tombstone Deletion & Neighbor Relinking..." << std::endl;
     std::vector<float> q_test(dim);
     for (int d = 0; d < dim; ++d) q_test[d] = dataset[0][d] + 0.5f;
 

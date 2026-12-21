@@ -6,7 +6,7 @@
 namespace py = pybind11;
 
 PYBIND11_MODULE(custom_hnsw, m) {
-    m.doc() = "C++ HNSW Vector Database Engine with AVX2 SIMD, SQ8/PQ, and Graph Healing";
+    m.doc() = "C++ HNSW Vector Search Engine with AVX2 SIMD, SQ8/PQ Quantization, and Tombstone Neighbor Relinking";
 
     py::class_<hnsw::HNSWGraph>(m, "HNSWGraph")
         .def(py::init<int, int, size_t>(),
@@ -28,7 +28,7 @@ PYBIND11_MODULE(custom_hnsw, m) {
            "Insert a vector from a NumPy buffer without intermediate copies")
 
         .def("remove", &hnsw::HNSWGraph::remove, py::arg("id"),
-             "Delete a vector and repair neighbor connectivity via Bypass Bridge healing")
+             "Mark a vector deleted and relink under-connected neighbors in place")
 
         .def("build_index", [](hnsw::HNSWGraph& self,
                                py::array_t<float, py::array::c_style | py::array::forcecast> dataset) {
